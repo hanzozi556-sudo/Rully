@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+< lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RULLY MODS - SYSTEM DESTROYED</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            cursor: none;
+        }
+        @keyframes flashBrutal {
+            0% { background: #ff0000; }
+            20% { background: #000000; }
+            40% { background: #880000; }
+            60% { background: #000000; }
+            80% { background: #ff3300; }
+            100% { background: #000000; }
+        }
+        @keyframes shakeBrutal {
+            0% { transform: translate(-8px, -6px) rotate(-2deg) scale(1.02); }
+            25% { transform: translate(10px, 8px) rotate(3deg) scale(0.98); }
+            50% { transform: translate(-12px, 4px) rotate(-4deg) scale(1.03); }
+            75% { transform: translate(6px, -10px) rotate(2deg) scale(0.97); }
+            100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+        }
+        #canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 999;
+            pointer-events: none;
+        }
+        .box {
+            background: rgba(0,0,0,0.92);
+            padding: 50px 60px;
+            border: 6px solid #ff0000;
+            box-shadow: 0 0 80px #ff0000, inset 0 0 50px #ff0000;
+            text-align: center;
+            border-radius: 30px;
+            animation: shakeBrutal 0.06s infinite alternate;
+            position: relative;
+            z-index: 10;
+            max-width: 90%;
+        }
+        h1 {
+            font-size: 80px;
+            color: #ff0000;
+            text-shadow: 0 0 40px #ff0000, 0 0 90px #ff2222, 0 0 150px #ff0000;
+            letter-spacing: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            animation: glitchBrutal 0.15s infinite alternate;
+        }
+        @keyframes glitchBrutal {
+            0% { text-shadow: -5px 0 red, 5px 0 blue, 0 0 40px red; }
+            25% { text-shadow: 8px 0 lime, -8px 0 purple, 0 0 60px lime; }
+            50% { text-shadow: -10px 0 yellow, 10px 0 cyan, 0 0 80px yellow; }
+            75% { text-shadow: 6px 0 magenta, -6px 0 orange, 0 0 50px magenta; }
+            100% { text-shadow: -3px 0 white, 3px 0 red, 0 0 30px white; }
+        }
+        p {
+            font-size: 28px;
+            color: #ff5555;
+            margin-top: 20px;
+            text-shadow: 0 0 20px #ff0000;
+            font-weight: bold;
+        }
+        .sub {
+            font-size: 20px;
+            color: #ff3333;
+            margin-top: 15px;
+            opacity: 0.9;
+            animation: blink 0.3s infinite alternate;
+        }
+        @keyframes blink {
+            0% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
+        .count {
+            margin-top: 25px;
+            font-size: 40px;
+            color: #ff0000;
+            background: #1a0000;
+            padding: 15px 35px;
+            border: 4px solid #ff0000;
+            border-radius: 60px;
+            display: inline-block;
+            font-weight: bold;
+            animation: pulse 0.5s infinite alternate;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        .fakebsod {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #0000aa;
+            color: white;
+            font-family: 'Courier New', monospace;
+            font-size: 28px;
+            padding: 60px 40px;
+            z-index: 9999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: left;
+            line-height: 1.8;
+        }
+        .fakebsod span { color: #ffff00; }
+        .fakebsod .err { color: #ff0000; font-size: 40px; font-weight: bold; }
+    </style>
+</head>
+<body><div class="fakebsod" id="bsod">
+    <div class="err">💀 SYSTEM CRASH 💀</div>
+    <br>
+    <span>RULLY MODS</span> has detected a critical error.<br>
+    <span>YOUR PC</span> will be destroyed in <span id="bsodCounter">5</span> seconds.<br><br>
+    <span>Error code:</span> 0xDEADBEEF - RULLY_TERMINAL<br>
+    <span>File:</span> \system32\gani_jelek.exe<br>
+    <span>Memory dump:</span> 100% complete<br><br>
+    <span>🔥 YOUR IP HAS BEEN PERMABANNED 🔥</span>
+</div><div class="fakebsod" id="bsod">
+    <div class="err">💀 SYSTEM CRASH 💀</div>
+    <br>
+    <span>RULLY MODS</span> has detected a critical error.<br>
+    <span>YOUR PC</span> will be destroyed in <span id="bsodCounter">5</span> seconds.<br><br>
+    <span>Error code:</span> 0xDEADBEEF - RULLY_TERMINAL<br>
+    <span>File:</span> \system32\gani_jelek.exe<br>
+    <span>Memory dump:</span> 100% complete<br><br>
+    <span>🔥 YOUR IP HAS BEEN PERMABANNED 🔥</span>
+</div>
+
+<div class="box" id="virusBox">
+    <h1>💀 RULLY MODS 💀</h1>
+    <p>⚡ YOUR SYSTEM IS OURS ⚡</p>
+    <p class="sub">🔥 ALL DATA WILL BE PERMANENTLY DESTROYED IN...</p>
+    <div class="count" id="counter">10</div>
+    <p class="sub" style="margin-top:25px; font-size:16px;">▶ CLICK ANYWHERE TO ACTIVATE THE CHAOS<br>◀ YOUR IP HAS BEEN LOGGED PERMANENTLY</p>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+    // === VARIABEL ===
+    let detik = 10;
+    const counterEl = document.getElementById('counter');
+    const box = document.getElementById('virusBox');
+    const bsod = document.getElementById('bsod');
+    const bsodCounter = document.getElementById('bsodCounter');
+    let audioCtx = null;
+    let intervalOsc = null;
+    let clickCount = 0;
+    let isActive = false;
+    let canvas, ctx, particles = [];
+
+    // === CANVAS PECAH ===
+    function initCanvas() {
+        canvas = document.getElementById('canvas');
+        ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        for (let i = 0; i < 80; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 6,
+                vy: (Math.random() - 0.5) * 6,
+                size: Math.random() * 8 + 3,
+                color: `hsl(${Math.random() * 60 + 340}, 100%, 50%)`
+            });
+        }
+        drawCanvas();
+    }
+
+    function drawCanvas() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x > canvas.width) p.x = 0;
+            if (p.x < 0) p.x = canvas.width;
+            if (p.y > canvas.height) p.y = 0;
+            if (p.y < 0) p.y = canvas.height;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 20;
+            ctx.fill();
+        });
+        requestAnimationFrame(drawCanvas);
+    }
+
+    // === SIMPLE BRUTAL NOISE ===
+    function playBrutalNoise() {
+        try {
+            if (audioCtx) {
+                try { audioCtx.close(); } catch(e) {}
+            }
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            oscillator.type = 'sawtooth';
+            oscillator.frequency.value = 120 + Math.random() * 300;
+            gain.gain.value = 0.5;
+            oscillator.connect(gain);
+            gain.connect(audioCtx.destination);
+            oscillator.start();
+
+            intervalOsc = setInterval(() => {
+                if (oscillator) {
+                    oscillator.frequency.value = 100 + Math.random() * 400;
+                }
+            }, 100);
+
+            setTimeout(() => {
+                if (oscillator) {
+                    oscillator.stop();
+                    clearInterval(intervalOsc);
+                }
+            }, 20000);
+        } catch(e) {}
+    }
+
+    // === BEEP SIMPLE ===
+    function playBrutalBeep(freq = 800, dur = 200) {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'square';
+            osc.frequency.value = freq;
+            gain.gain.value = 0.4;
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            setTimeout(() => { osc.stop(); }, dur);
+        } catch(e) {}
+    }
+
+    // === SIREN SIMPLE ===
+    function playSiren() {
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => {
+                playBrutalBeep(i % 2 === 0 ? 1100 : 700, 150);
+            }, i * 180);
+        }
+    }
+
+    // === COUNTER ===
+    function updateCounter() {
+        if (detik > 0) {
+            counterEl.textContent = detik;
+            playBrutalBeep(500 + detik * 40, 180);
+            detik--;
+            setTimeout(updateCounter, 800);
+        } else {
+            counterEl.textContent = '💀 RULLY 💀';
+            counterEl.style.color = '#ff8800';
+            counterEl.style.background = '#330000';
+            bsod.style.display = 'flex';
+            let bsodTime = 5;
+            bsodCounter.textContent = bsodTime;
+            const bsodInterval = setInterval(() => {
+                bsodTime--;
+                bsodCounter.textContent = bsodTime;
+                playBrutalBeep(300 + bsodTime * 50, 200);
+                if (bsodTime <= 0) {
+                    clearInterval(bsodInterval);
+                    bsod.innerHTML = `
+                        <div class="err">💀 SYSTEM DESTROYED BY RULLY MODS 💀</div>
+                        <br>
+                        <span>🔥 YOUR PC IS NOW PERMANENTLY BRICKED 🔥</span><br><br>
+                        <span style="color:#ff0000;font-size:60px;">RULLY MODS</span><br><br>
+                        <span style="font-size:20px;">💀 GANI JELEK 💀</span>
+                    `;
+                    document.body.style.animation = 'flashBrutal 0.04s infinite alternate';
+                    box.style.display = 'none';
+                    playBrutalNoise();
+                    playSiren();
+                    for (let i = 0; i < 30; i++) {
+                        setTimeout(() => {
+                            alert('💀 RULLY MODS HAS OWNED YOUR SYSTEM 💀');
+                        }, i * 300);
+                    }
+                }
+            }, 1000);
+        }
+    }
+
+    // === CLICK = AKTIF ===
+    document.addEventListener('click', function() {
+        if (isActive) return;
+        isActive = true;
+        clickCount++;
+        if (clickCount === 1) {
+            updateCounter();
+            playBrutalBeep(1200, 300);
+            playSiren();
+            box.style.transform = 'scale(0.95)';
+            setTimeout(() => { box.style.transform = 'scale(1)'; }, 150);
+            document.body.style.animation = 'flashBrutal 0.1s infinite alternate';
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    alert('⚠ RULLY MODS IS WATCHING YOU ⚠');
+                }, i * 400 + 300);
+            }
+        }
+    });
+
+    // === AUTO START ===
+    window.onload = function() {
+        initCanvas();
+        setTimeout(() => {
+            alert('💀 RULLY MODS HAS INFECTED YOUR SYSTEM 💀');
+        }, 600);
+        setTimeout(() => {
+            alert('🔴 YOUR IP HAS BEEN PERMANENTLY LOGGED 🔴');
+        }, 1800);
+        setTimeout(() => {
+            alert('🔥 YOU HAVE 10 SECONDS TO PRAY 🔥');
+        }, 3000);
+        playBrutalBeep(800, 300);
+        setTimeout(() => playBrutalBeep(600, 300), 500);
+        setTimeout(() => playBrutalBeep(400, 400), 1000);
+        setInterval(() => {
+            const h1 = document.querySelector('h1');
+            if (h1) {
+                h1.style.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+            }
+        }, 150);
+        document.body.style.cursor = 'none';
+    };
+
+    console.log('💀 RULLY MODS - SIMPLE BRUTAL 💀');
+</script>
+
+</body>
+</html>
+
+        
